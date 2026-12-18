@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAG Study Demo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <p class="eyebrow">Local retrieval-augmented generation</p>
+        <h1>RAG Study Demo</h1>
+        <p class="lede">
+          Ask a question about the included study notes. The app retrieves matching
+          passages with BM25 scores, then writes a grounded answer with citations.
+        </p>
+        <dl class="status" id="status">
+          <div>
+            <dt>API</dt>
+            <dd id="status-api">Checking…</dd>
+          </div>
+          <div>
+            <dt>Documents</dt>
+            <dd id="status-docs">—</dd>
+          </div>
+          <div>
+            <dt>Chunks</dt>
+            <dd id="status-chunks">—</dd>
+          </div>
+          <div>
+            <dt>Generator</dt>
+            <dd id="status-generator">—</dd>
+          </div>
+        </dl>
+      </header>
+
+      <main>
+        <section class="panel">
+          <form id="query-form">
+            <label for="question">Question</label>
+            <textarea
+              id="question"
+              name="question"
+              rows="3"
+              maxlength="2000"
+              placeholder="How does least privilege support a security management program?"
+              required
+            ></textarea>
+            <div class="examples" aria-label="Example questions">
+              <button type="button" data-question="How does least privilege support a security management program?">
+                Least privilege
+              </button>
+              <button type="button" data-question="What does shared responsibility mean on cloud platforms such as AWS?">
+                Shared responsibility
+              </button>
+              <button type="button" data-question="How does retrieval practice help exam preparation?">
+                Retrieval practice
+              </button>
+            </div>
+            <div class="actions">
+              <button type="submit" id="submit">Ask the knowledge base</button>
+              <p class="hint">Runs locally. No API key is required.</p>
+            </div>
+          </form>
+          <p class="error" id="error" hidden></p>
+        </section>
+
+        <section class="panel result" id="result" hidden>
+          <div class="result-head">
+            <h2>Grounded answer</h2>
+            <span class="badge" id="generator-badge"></span>
+          </div>
+          <pre id="answer"></pre>
+          <h3>Citations</h3>
+          <ul id="citations"></ul>
+        </section>
+
+        <section class="panel" id="sources-panel" hidden>
+          <h2>Retrieved source chunks</h2>
+          <div id="sources"></div>
+        </section>
+      </main>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
